@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Syed Sanhad — Software Engineer, Java Developer & AI Application Builder. Portfolio showcasing enterprise applications, intelligent systems, and digital experiences.">
+  <title>Syed Sanhad | Software Engineer & Java Developer</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Geist:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+    rel="stylesheet">
+
+  <!-- Tailwind for portfolio sections -->
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-variant": "#44302e",
+            "on-surface": "#fbdbd7",
+            "on-background": "#fbdbd7",
+            "surface-container-highest": "#44302e",
+            "secondary": "#d2bbff",
+            "primary": "#ffb4ab",
+            "on-secondary": "#3f008e",
+            "surface-container-high": "#382523",
+            "surface-bright": "#493432",
+            "tertiary": "#90cdff",
+            "primary-container": "#dc2626",
+            "on-tertiary-container": "#f3f8ff",
+            "surface": "#1f0f0d",
+            "inverse-primary": "#bf0715",
+            "surface-tint": "#ffb4ab",
+            "on-surface-variant": "#a8a8b3",
+            "surface-container": "#2d1b19",
+            "on-primary": "#690005",
+            "background": "#0A0A0A",
+            "outline": "#ac8884",
+            "outline-variant": "#27272A",
+            "inverse-surface": "#fbdbd7",
+            "surface-container-low": "#111111",
+            "secondary-container": "#7C3AED",
+            "surface-dim": "#0A0A0A",
+            "on-primary-container": "#fff6f5",
+            "surface-container-lowest": "#050505",
+          },
+          fontFamily: {
+            "label-md": ["JetBrains Mono"],
+            "body-lg": ["Inter"],
+            "headline-md": ["Geist"],
+            "headline-lg": ["Geist"],
+            "label-sm": ["JetBrains Mono"],
+            "display": ["Geist"],
+            "body-md": ["Inter"],
+          },
+          fontSize: {
+            "label-md": ["14px", { lineHeight: "1.2", letterSpacing: "0.02em", fontWeight: "500" }],
+            "body-lg": ["18px", { lineHeight: "1.6", fontWeight: "400" }],
+            "headline-md": ["24px", { lineHeight: "1.3", letterSpacing: "-0.01em", fontWeight: "500" }],
+            "headline-lg": ["40px", { lineHeight: "1.2", letterSpacing: "-0.02em", fontWeight: "600" }],
+            "label-sm": ["12px", { lineHeight: "1.2", letterSpacing: "0.05em", fontWeight: "500" }],
+            "display": ["64px", { lineHeight: "1.1", letterSpacing: "-0.04em", fontWeight: "700" }],
+            "body-md": ["16px", { lineHeight: "1.6", fontWeight: "400" }],
+          },
+          spacing: {
+            "gutter": "24px",
+            "section-gap": "128px",
+            "container-max": "1200px",
+          }
+        },
+      },
+    }
+  </script>
+
+  <style>
+    /* ─── Reset & Base ─── */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scrollbar-width: thin;
+      scrollbar-color: #27272A #0A0A0A;
+    }
+
+    html::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    html::-webkit-scrollbar-track {
+      background: #0A0A0A;
+    }
+
+    html::-webkit-scrollbar-thumb {
+      background: #27272A;
+      border-radius: 10px;
+    }
+
+    html::-webkit-scrollbar-thumb:hover {
+      background: #DC2626;
+    }
+
+    body {
+      background-color: #0A0A0A;
+      color: #fbdbd7;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── Custom Cursor ─── */
+    @media (hover: hover) {
+      body {
+        cursor: none;
+      }
+
+      .cursor-dot {
+        position: fixed;
+        width: 5px;
+        height: 5px;
+        background: #fff;
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 10000;
+        transform: translate(-50%, -50%);
+        transition: width .2s, height .2s;
+      }
+
+      .cursor-ring {
+        position: fixed;
+        width: 32px;
+        height: 32px;
+        border: 1.5px solid rgba(220, 38, 38, .45);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9999;
+        transform: translate(-50%, -50%);
+      }
+
+      body.hov .cursor-dot {
+        width: 8px;
+        height: 8px;
+        background: #DC2626;
+      }
+
+      body.hov .cursor-ring {
+        width: 48px;
+        height: 48px;
+        border-color: #7C3AED;
+      }
+    }
+
+    /* ─── Preloader ─── */
+    .preloader {
+      position: fixed;
+      inset: 0;
+      background: #0A0A0A;
+      z-index: 9998;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: opacity .8s ease, visibility .8s;
+    }
+
+    .preloader.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .preloader-glass {
+      background: rgba(15, 15, 15, .7);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, .07);
+      padding: 3rem 4rem;
+      border-radius: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.4rem;
+      width: 420px;
+      max-width: 90%;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, .6);
+    }
+
+    .preloader-logo {
+      font-family: 'Geist', sans-serif;
+      font-weight: 900;
+      font-size: 2rem;
+      letter-spacing: .3rem;
+      background: linear-gradient(135deg, #fff, rgba(255, 255, 255, .55));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .preloader-track {
+      width: 100%;
+      height: 3px;
+      background: rgba(255, 255, 255, .06);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    .preloader-bar {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, #DC2626, #7C3AED);
+      transition: width .1s linear;
+      box-shadow: 0 0 8px #DC2626;
+    }
+
+    .preloader-info {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      font-size: .7rem;
+      font-weight: 600;
+      letter-spacing: .15rem;
+      color: #a8a8b3;
+    }
+
+    /* ─── Sticky Canvas Hero Shell ─── */
+    #hero-shell {
+      position: relative;
+      height: 600vh;
+      /* canvas animates over first ~300vh, hero text fades in first 150vh */
+    }
+
+    #hero-sticky {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    #animation-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      image-rendering: auto;
+      object-fit: contain;
+    }
+
+    .canvas-vignette {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background: radial-gradient(ellipse at 50% 50%, transparent 30%, rgba(10, 10, 10, .65) 100%);
+    }
+
+    /* Dark gradient at bottom so sections blend in smoothly */
+    .canvas-bottom-fade {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 240px;
+      pointer-events: none;
+      background: linear-gradient(to bottom, transparent, #0A0A0A);
+    }
+
+    /* ─── Hero Text ─── */
+    #hero-content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 0 8% 4rem;
+      will-change: opacity, transform;
+      max-width: 900px;
+    }
+
+    .hero-availability {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .4rem 1rem;
+      border-radius: 100px;
+      background: rgba(220, 38, 38, .08);
+      border: 1px solid rgba(220, 38, 38, .2);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .7rem;
+      letter-spacing: .12rem;
+      color: #ffb4ab;
+      margin-bottom: 2.4rem;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeUp .8s .4s cubic-bezier(.16, 1, .3, 1) forwards;
+    }
+
+    .hero-availability .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #DC2626;
+      animation: pulse 2s infinite;
+    }
+
+    .hero-name {
+      font-family: 'Geist', sans-serif;
+      font-weight: 800;
+      font-size: clamp(3.2rem, 7vw, 6.4rem);
+      line-height: 1.06;
+      letter-spacing: -.04em;
+      color: #fff;
+      opacity: 0;
+      transform: translateY(24px);
+      animation: fadeUp .9s .55s cubic-bezier(.16, 1, .3, 1) forwards;
+    }
+
+    .hero-roles {
+      font-family: 'Geist', sans-serif;
+      font-weight: 400;
+      font-size: clamp(1rem, 2.2vw, 1.4rem);
+      letter-spacing: -.01em;
+      color: #a8a8b3;
+      margin-top: 1.1rem;
+      opacity: 0;
+      transform: translateY(20px);
+      animation: fadeUp .9s .72s cubic-bezier(.16, 1, .3, 1) forwards;
+    }
+
+    .hero-roles .sep {
+      margin: 0 .5rem;
+      color: #DC2626;
+      font-weight: 700;
+    }
+
+    .hero-desc {
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(.95rem, 1.6vw, 1.15rem);
+      line-height: 1.65;
+      color: #e8e8f1;
+      max-width: 580px;
+      margin-top: 1.8rem;
+      opacity: 0;
+      transform: translateY(18px);
+      animation: fadeUp .9s .88s cubic-bezier(.16, 1, .3, 1) forwards;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      margin-top: 2.6rem;
+      opacity: 0;
+      transform: translateY(16px);
+      animation: fadeUp .9s 1.04s cubic-bezier(.16, 1, .3, 1) forwards;
+    }
+
+    .btn-primary {
+      background: #fff;
+      color: #0A0A0A;
+      padding: .8rem 2rem;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: .9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      text-decoration: none;
+      transition: transform .25s, box-shadow .25s;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(255, 255, 255, .1);
+    }
+
+    .btn-secondary {
+      border: 1px solid #27272A;
+      color: #fbdbd7;
+      padding: .8rem 2rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: .9rem;
+      background: rgba(255, 255, 255, .03);
+      text-decoration: none;
+      transition: background .25s, border-color .25s;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 255, 255, .06);
+      border-color: #DC2626;
+    }
+
+    /* Scroll hint */
+    .scroll-hint {
+      position: absolute;
+      bottom: 2.5rem;
+      left: 8%;
+      display: flex;
+      align-items: center;
+      gap: .8rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .68rem;
+      letter-spacing: .18rem;
+      color: #DC2626;
+      text-shadow: 0 0 12px rgba(220, 38, 38, .5);
+      opacity: 0;
+      animation: fadeUp .7s 1.3s ease forwards;
+    }
+
+    .scroll-hint-mouse {
+      width: 18px;
+      height: 28px;
+      border: 1.5px solid #DC2626;
+      border-radius: 9px;
+      position: relative;
+      box-shadow: 0 0 8px rgba(220, 38, 38, .3);
+    }
+
+    .scroll-hint-wheel {
+      width: 2px;
+      height: 5px;
+      background: #DC2626;
+      border-radius: 1px;
+      position: absolute;
+      top: 5px;
+      left: 50%;
+      transform: translateX(-50%);
+      animation: scrollW 1.6s infinite ease-in-out;
+    }
+
+    @keyframes fadeUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulse {
+
+      0%,
+      100% {
+        opacity: .6;
+        transform: scale(.9);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scale(1.1);
+      }
+    }
+
+    @keyframes scrollW {
+      0% {
+        transform: translate(-50%, 0);
+        opacity: 1;
+      }
+
+      50% {
+        transform: translate(-50%, 7px);
+        opacity: 0;
+      }
+
+      50.01% {
+        transform: translate(-50%, -3px);
+        opacity: 0;
+      }
+
+      100% {
+        transform: translate(-50%, 0);
+        opacity: 1;
+      }
+    }
+
+    /* ─── Floating Nav ─── */
+    .topnav {
+      position: fixed;
+      top: 1.2rem;
+      left: 50%;
+      transform: translate(-50%, -20px);
+      width: min(1200px, 92%);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: .7rem 1.8rem;
+      background: rgba(10, 10, 10, .75);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, .06);
+      border-radius: 100px;
+      z-index: 900;
+      opacity: 0;
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .topnav.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+
+    .topnav-logo {
+      font-family: 'Geist', sans-serif;
+      font-weight: 800;
+      font-size: 1.25rem;
+      letter-spacing: .08rem;
+      color: #fff;
+      text-decoration: none;
+    }
+
+    .topnav-links {
+      display: flex;
+      gap: 2rem;
+    }
+
+    .topnav-links a {
+      font-size: .82rem;
+      font-weight: 500;
+      color: #a8a8b3;
+      text-decoration: none;
+      transition: color .2s;
+    }
+
+    .topnav-links a:hover {
+      color: #fff;
+    }
+
+    .topnav-cta {
+      background: #fff;
+      color: #0A0A0A;
+      padding: .45rem 1.2rem;
+      border-radius: 100px;
+      font-weight: 700;
+      font-size: .8rem;
+      text-decoration: none;
+      transition: opacity .2s;
+    }
+
+    .topnav-cta:hover {
+      opacity: .85;
+    }
+
+    /* ─── Portfolio Sections ─── */
+    .portfolio-sections {
+      position: relative;
+      z-index: 10;
+      background: #0A0A0A;
+    }
+
+    /* Glass Cards */
+    .glass-card {
+      background: rgba(17, 17, 17, .75);
+      backdrop-filter: blur(20px);
+      border: 1px solid #27272A;
+      transition: border-color .3s, box-shadow .3s, transform .3s;
+    }
+
+    .glass-card:hover {
+      border-color: #DC2626;
+      box-shadow: 0 0 20px rgba(220, 38, 38, .1);
+      transform: translateY(-4px);
+    }
+
+    .timeline-line {
+      background: linear-gradient(to bottom, #DC2626, #7C3AED);
+    }
+
+    .nav-blur {
+      background: rgba(10, 10, 10, .8);
+      backdrop-filter: saturate(180%) blur(20px);
+    }
+
+    .text-glow-crimson {
+      text-shadow: 0 0 15px rgba(220, 38, 38, .5);
+    }
+
+    /* Scroll-reveal cards */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+
+    .reveal.in {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Section transition intro */
+    .section-intro {
+      padding: 5rem 8% 3rem;
+      background: linear-gradient(to bottom, #0A0A0A 0%, #0d0d0d 100%);
+    }
+
+    .divider-line {
+      width: 60px;
+      height: 3px;
+      background: linear-gradient(90deg, #DC2626, #7C3AED);
+      margin-bottom: 1.5rem;
+    }
+
+    .section-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: .7rem;
+      letter-spacing: .2rem;
+      color: #DC2626;
+      text-transform: uppercase;
+      margin-bottom: .6rem;
+    }
+
+    .section-heading {
+      font-family: 'Geist', sans-serif;
+      font-size: clamp(1.8rem, 3vw, 2.8rem);
+      font-weight: 700;
+      letter-spacing: -.02em;
+      color: #fbdbd7;
+      line-height: 1.2;
+    }
+
+    @media (max-width: 768px) {
+      .topnav-links {
+        display: none;
+      }
+
+      #hero-content {
+        padding: 0 5% 4rem;
+      }
+
+      .hero-name {
+        font-size: 2.8rem;
+      }
+    }
+  </style>
+</head>
+
+<body class="dark">
+
+  <!-- Custom Cursor -->
+  <div class="cursor-dot" id="cursor-dot"></div>
+  <div class="cursor-ring" id="cursor-ring"></div>
+
+  <!-- Preloader -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-glass">
+      <div class="preloader-logo">SANHAD</div>
+      <div class="preloader-track">
+        <div class="preloader-bar" id="preloader-bar"></div>
+      </div>
+      <div class="preloader-info">
+        <span>LOADING EXPERIENCE</span>
+        <span id="preloader-percent">0%</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Navigation -->
+  <nav class="topnav" id="topnav">
+    <a href="#" class="topnav-logo">SYED SANHAD</a>
+    <div class="topnav-links">
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#footer" class="topnav-cta">Get in Touch</a>
+  </nav>
+
+  <!-- ════════════════════════════════════
+       HERO SHELL — canvas animates here
+       ════════════════════════════════════ -->
+  <section id="hero-shell">
+    <div id="hero-sticky">
+
+      <!-- Frame-sequence canvas -->
+      <canvas id="animation-canvas"></canvas>
+
+      <!-- Vignette overlays -->
+      <div class="canvas-vignette"></div>
+      <div class="canvas-bottom-fade"></div>
+
+      <!-- Hero text content (fades out on scroll) -->
+      <div id="hero-content">
+        <div class="hero-availability">
+          <span class="dot"></span>
+          Available for opportunities
+        </div>
+
+        <h1 class="hero-name">Syed Sanhad</h1>
+
+        <p class="hero-roles">
+          Software Engineer<span class="sep">•</span>Java Developer<span class="sep">•</span>AI Application Builder
+        </p>
+
+        <p class="hero-desc">
+          Building enterprise applications, intelligent systems, and impactful digital experiences.
+        </p>
+
+        <div class="hero-cta">
+          <a href="#projects" class="btn-primary">
+            View Projects
+            <span class="material-symbols-outlined" style="font-size:1.1rem">arrow_forward</span>
+          </a>
+          <a href="#footer" class="btn-secondary">Get in Touch</a>
+          <a href="https://drive.google.com/file/d/1Vv-CiFZC3CMWW54vf8WcMhQe-NOV4IWk/view?usp=drive_link"
+            target="_blank" rel="noopener" class="btn-secondary" style="border-color:rgba(124,58,237,.4);color:#d2bbff">
+            <span class="material-symbols-outlined"
+              style="font-size:1rem;vertical-align:middle;margin-right:.3rem">download</span>Resume
+          </a>
+        </div>
+      </div>
+
+      <!-- Scroll hint -->
+      <div class="scroll-hint">
+        <div class="scroll-hint-mouse">
+          <div class="scroll-hint-wheel"></div>
+        </div>
+        SCROLL TO EXPLORE
+      </div>
+
+    </div><!-- /hero-sticky -->
+  </section><!-- /hero-shell -->
+
+
+  <!-- ════════════════════════════════════
+       PORTFOLIO SECTIONS
+       ════════════════════════════════════ -->
+  <div class="portfolio-sections">
+
+    <!-- Section Intro / Bridge -->
+    <div class="section-intro">
+      <div class="divider-line"></div>
+      <p class="section-label">Portfolio</p>
+      <h2 class="section-heading">Education · Skills · Projects</h2>
+    </div>
+
+    <!-- ── Education ── -->
+    <section class="py-24 px-gutter max-w-[1200px] mx-auto" id="education">
+      <div class="text-center mb-20 reveal">
+        <p class="section-label" style="text-align:center">01 // Academic Journey</p>
+        <h2 class="section-heading" style="font-size:clamp(1.6rem,2.5vw,2.4rem)">Foundation in Computer Science</h2>
+        <p class="text-[#a8a8b3] mt-3 font-body-lg text-body-lg max-w-md mx-auto">Consistently achieving distinction
+          across every academic milestone.</p>
+      </div>
+      <div class="relative max-w-4xl mx-auto">
+        <div class="absolute left-1/2 -translate-x-1/2 h-full w-px bg-[#27272A]"></div>
+
+        <!-- B.Tech -->
+        <div class="relative flex items-start justify-between mb-16 w-full reveal">
+          <div class="w-[45%] glass-card p-6 rounded-xl text-right">
+            <h3 class="font-headline-md text-headline-md" style="color:#DC2626">B.Tech CSE</h3>
+            <p class="font-bold text-[#fbdbd7] mt-1">BS Abdur Rahman Crescent Institute</p>
+            <p class="text-xs text-[#a8a8b3] font-mono mt-1">2022 — 2026</p>
+            <p class="mt-3 text-[#fbdbd7] font-medium">CGPA 9.01 · First Class Distinction</p>
+          </div>
+          <div
+            class="absolute left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-[#DC2626] ring-4 ring-[#DC2626]/20 top-6">
+          </div>
+          <div class="w-[45%]"></div>
+        </div>
+
+        <!-- Intermediate -->
+        <div class="relative flex items-start justify-between flex-row-reverse mb-16 w-full reveal">
+          <div class="w-[45%] glass-card p-6 rounded-xl">
+            <h3 class="font-headline-md text-headline-md" style="color:#d2bbff">Intermediate (MPC)</h3>
+            <p class="font-bold text-[#fbdbd7] mt-1">Narayana Junior College</p>
+            <p class="text-xs text-[#a8a8b3] font-mono mt-1">2020 — 2022</p>
+            <p class="mt-3 text-[#fbdbd7] font-medium">Score: 933 / 1000</p>
+          </div>
+          <div
+            class="absolute left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-[#7C3AED] ring-4 ring-[#7C3AED]/20 top-6">
+          </div>
+          <div class="w-[45%]"></div>
+        </div>
+
+        <!-- SSC -->
+        <div class="relative flex items-start justify-between w-full reveal">
+          <div class="w-[45%] glass-card p-6 rounded-xl text-right">
+            <h3 class="font-headline-md text-headline-md" style="color:#DC2626">SSC</h3>
+            <p class="font-bold text-[#fbdbd7] mt-1">Ratnam High School</p>
+            <p class="text-xs text-[#a8a8b3] font-mono mt-1">2020</p>
+            <p class="mt-3 text-[#fbdbd7] font-medium">Score: 527 / 600</p>
+          </div>
+          <div
+            class="absolute left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-[#DC2626] ring-4 ring-[#DC2626]/20 top-6">
+          </div>
+          <div class="w-[45%]"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Skills ── -->
+    <section class="bg-[#050505] py-24" id="skills">
+      <div class="max-w-[1200px] mx-auto px-6">
+        <div class="text-center mb-16 reveal">
+          <p class="section-label" style="text-align:center">02 // Technical Stack</p>
+          <h2 class="section-heading" style="font-size:clamp(1.6rem,2.5vw,2.4rem)">Expertise & Tooling</h2>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+          <!-- Programming -->
+          <div class="glass-card p-8 rounded-xl md:row-span-2 reveal">
+            <h3 class="font-label-md text-label-md uppercase tracking-widest mb-6" style="color:#DC2626">Programming
+            </h3>
+            <div class="space-y-4">
+              <div class="flex items-center justify-between border-b border-[#27272A] pb-3">
+                <span class="font-bold text-[#fbdbd7]">Java</span>
+                <span class="text-xs font-mono text-[#ffb4ab]">Advanced</span>
+              </div>
+              <div class="flex items-center justify-between border-b border-[#27272A] pb-3">
+                <span class="text-[#fbdbd7]">Python</span>
+                <span class="text-xs font-mono text-[#a8a8b3]">Proficient</span>
+              </div>
+              <div class="flex items-center justify-between border-b border-[#27272A] pb-3">
+                <span class="text-[#fbdbd7]">C++</span>
+                <span class="text-xs font-mono text-[#a8a8b3]">Proficient</span>
+              </div>
+              <div class="flex items-center justify-between border-b border-[#27272A] pb-3">
+                <span class="text-[#fbdbd7]">SQL</span>
+                <span class="text-xs font-mono text-[#ffb4ab]">Advanced</span>
+              </div>
+            </div>
+            <div class="mt-8 p-4 bg-[#DC2626]/10 border border-[#DC2626]/20 rounded-lg">
+              <p class="text-xs font-mono text-[#fbdbd7]">Primary Focus: Java Ecosystem (J2EE, Spring)</p>
+            </div>
+          </div>
+
+          <!-- Full Stack & DB -->
+          <div class="glass-card p-8 rounded-xl reveal">
+            <h3 class="font-label-md text-label-md uppercase tracking-widest mb-6" style="color:#d2bbff">Full Stack & DB
+            </h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 bg-white/10 rounded text-xs font-mono text-[#fbdbd7]">JDBC</span>
+              <span class="px-3 py-1 bg-white/10 rounded text-xs font-mono text-[#fbdbd7]">MySQL</span>
+              <span class="px-3 py-1 bg-white/10 rounded text-xs font-mono text-[#fbdbd7]">HTML5</span>
+              <span class="px-3 py-1 bg-white/10 rounded text-xs font-mono text-[#fbdbd7]">CSS3</span>
+              <span class="px-3 py-1 bg-white/10 rounded text-xs font-mono text-[#fbdbd7]">JavaScript</span>
+            </div>
+          </div>
+
+          <!-- AI -->
+          <div class="glass-card p-8 rounded-xl reveal">
+            <h3 class="font-label-md text-label-md uppercase tracking-widest mb-6" style="color:#DC2626">Artificial
+              Intelligence</h3>
+            <div class="flex flex-wrap gap-2">
+              <span class="px-3 py-1 bg-[#DC2626]/20 rounded text-xs font-mono text-[#fbdbd7]">GenAI</span>
+              <span class="px-3 py-1 bg-[#DC2626]/20 rounded text-xs font-mono text-[#fbdbd7]">Voice Cloning</span>
+              <span class="px-3 py-1 bg-[#DC2626]/20 rounded text-xs font-mono text-[#fbdbd7]">NLP</span>
+              <span class="px-3 py-1 bg-[#DC2626]/20 rounded text-xs font-mono text-[#fbdbd7]">Computer Vision</span>
+            </div>
+          </div>
+
+          <!-- Tools & Data -->
+          <div class="glass-card p-8 rounded-xl md:col-span-2 flex flex-col md:flex-row gap-8 reveal">
+            <div class="flex-1">
+              <h3 class="font-label-md text-label-md uppercase tracking-widest text-[#a8a8b3] mb-4">Data Science</h3>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 bg-white/5 rounded text-xs font-mono text-[#fbdbd7]">NumPy</span>
+                <span class="px-3 py-1 bg-white/5 rounded text-xs font-mono text-[#fbdbd7]">Pandas</span>
+                <span class="px-3 py-1 bg-white/5 rounded text-xs font-mono text-[#fbdbd7]">Scikit-Learn</span>
+              </div>
+            </div>
+            <div class="flex-1">
+              <h3 class="font-label-md text-label-md uppercase tracking-widest text-[#a8a8b3] mb-4">Developer Tools</h3>
+              <div class="flex flex-wrap gap-2">
+                <span class="px-3 py-1 bg-white/5 rounded text-xs font-mono text-[#fbdbd7]">Git / GitHub</span>
+                <span class="px-3 py-1 bg-white/5 rounded text-xs font-mono text-[#fbdbd7]">VS Code</span>
+                <span class="px-3 py-1 bg-white/5 rounded text-xs font-mono text-[#fbdbd7]">IntelliJ IDEA</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Projects ── -->
+    <section class="py-24 px-6 max-w-[1200px] mx-auto" id="projects">
+      <div class="text-center mb-16 reveal">
+        <p class="section-label" style="text-align:center">03 // Featured Work</p>
+        <h2 class="section-heading" style="font-size:clamp(1.6rem,2.5vw,2.4rem)">Selected Projects</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <!-- EcoChat -->
+        <div class="glass-card rounded-xl overflow-hidden group reveal">
+          <div class="h-48 bg-[#111] relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] to-transparent z-10"></div>
+            <span
+              class="absolute top-4 right-4 z-20 bg-[#DC2626] text-white px-3 py-1 rounded-full text-xs font-bold">AI
+              Engineering</span>
+            <div class="w-full h-full flex items-center justify-center"
+              style="background: linear-gradient(135deg,#1a0808,#0d0518)">
+              <span class="material-symbols-outlined text-[#DC2626]" style="font-size:4rem;opacity:.6">psychology</span>
+            </div>
+          </div>
+          <div class="p-8">
+            <h3 class="font-headline-md text-headline-md mb-2">EcoChat</h3>
+            <p class="text-[#a8a8b3] mb-6 text-sm leading-relaxed">AI-powered Voice Cloning application utilizing
+              advanced neural network models for high-fidelity audio synthesis.</p>
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="bg-white/10 px-2 py-1 rounded text-xs font-mono text-[#fbdbd7]">Python</span>
+              <span class="bg-white/10 px-2 py-1 rounded text-xs font-mono text-[#fbdbd7]">GenAI</span>
+              <span class="bg-white/10 px-2 py-1 rounded text-xs font-mono text-[#fbdbd7]">Neural Networks</span>
+            </div>
+            <a class="flex items-center gap-2 text-[#DC2626] font-bold text-sm hover:underline"
+              href="https://github.com/SANHAD7/EcoChat-Personalized-Voice-Driven-Chat-Application.git" target="_blank"
+              rel="noopener">
+              View Repository <span class="material-symbols-outlined" style="font-size:1rem">link</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- ERP -->
+        <div class="glass-card rounded-xl overflow-hidden group reveal">
+          <div class="h-48 bg-[#111] relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] to-transparent z-10"></div>
+            <span
+              class="absolute top-4 right-4 z-20 bg-[#7C3AED] text-white px-3 py-1 rounded-full text-xs font-bold">Enterprise</span>
+            <div class="w-full h-full flex items-center justify-center"
+              style="background: linear-gradient(135deg,#08080f,#0d0518)">
+              <span class="material-symbols-outlined text-[#7C3AED]" style="font-size:4rem;opacity:.6">storage</span>
+            </div>
+          </div>
+          <div class="p-8">
+            <h3 class="font-headline-md text-headline-md mb-2">ERP System</h3>
+            <p class="text-[#a8a8b3] mb-6 text-sm leading-relaxed">Scalable Enterprise Resource Planning system built
+              for high-concurrency business operations with real-time data processing.</p>
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="bg-white/10 px-2 py-1 rounded text-xs font-mono text-[#fbdbd7]">Java</span>
+              <span class="bg-white/10 px-2 py-1 rounded text-xs font-mono text-[#fbdbd7]">JDBC</span>
+              <span class="bg-white/10 px-2 py-1 rounded text-xs font-mono text-[#fbdbd7]">MySQL</span>
+            </div>
+            <a class="flex items-center gap-2 text-[#DC2626] font-bold text-sm hover:underline"
+              href="https://github.com/SANHAD7/ERP-Based-Sales-Distribution-Management-System.git" target="_blank"
+              rel="noopener">
+              View Repository <span class="material-symbols-outlined" style="font-size:1rem">link</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Voting System -->
+        <div class="glass-card rounded-xl overflow-hidden group reveal">
+          <div class="h-48 bg-[#111] relative overflow-hidden">
+            <div class="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] to-transparent z-10"></div>
+            <span
+              class="absolute top-4 right-4 z-20 bg-[#DC2626] text-white px-3 py-1 rounded-full text-xs font-bold">Secure
+              Systems</span>
+            <div class="w-full h-full flex items-center justify-center"
+              style="background: linear-gradient(135deg,#110808,#0a0810)">
+              <span class="material-symbols-outlined text-[#DC2626]"
+                style="font-size:4rem;opacity:.6">how_to_vote</span>
+            </div>
+          </div>
+          <div class="p-8">
+            <h3 class="font-headline-md text-headline-md mb-2">Voting System</h3>
+            <p class="text-[#a8a8b3] mb-6 text-sm leading-relaxed">Robust and secure digital voting platform focusing on
+              data integrity and real-time transaction processing.</p>
+            <div class="flex flex-wrap gap-2 mb-6">
+              <span class="bg-white/10 px-2 py-1 rounded text-xs font-mono text-[#fbdbd7]">Java</span>
+              <span class="bg-white/10 px-2 py-1 rounded text-xs font-mono text-[#fbdbd7]">MySQL</span>
+              <span class="bg-white/10 px-2 py-1 rounded text-xs font-mono text-[#fbdbd7]">System Architecture</span>
+            </div>
+            <a class="flex items-center gap-2 text-[#DC2626] font-bold text-sm hover:underline" href="#">
+              View Repository <span class="material-symbols-outlined" style="font-size:1rem">link</span>
+            </a>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Minor Projects -->
+      <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="glass-card p-4 rounded-lg flex items-center justify-between reveal">
+          <span class="font-medium text-[#fbdbd7] text-sm">Credit Card Prediction</span>
+          <span class="text-xs font-mono text-[#a8a8b3]">Data Science</span>
+        </div>
+        <div class="glass-card p-4 rounded-lg flex items-center justify-between reveal">
+          <span class="font-medium text-[#fbdbd7] text-sm">Facebook Clone</span>
+          <span class="text-xs font-mono text-[#a8a8b3]">Web Dev</span>
+        </div>
+        <div class="glass-card p-4 rounded-lg flex items-center justify-between reveal">
+          <span class="font-medium text-[#fbdbd7] text-sm">Cuisine Classification</span>
+          <span class="text-xs font-mono text-[#a8a8b3]">Machine Learning</span>
+        </div>
+        <div class="glass-card p-4 rounded-lg flex items-center justify-between reveal">
+          <span class="font-medium text-[#fbdbd7] text-sm">Retail Analytics</span>
+          <span class="text-xs font-mono text-[#a8a8b3]">Big Data</span>
+        </div>
+        <div class="glass-card p-4 rounded-lg flex items-center justify-between reveal">
+          <span class="font-medium text-[#fbdbd7] text-sm">Analytics Dashboard</span>
+          <span class="text-xs font-mono text-[#a8a8b3]">Full Stack</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Experience ── -->
+    <section class="bg-[#050505] py-24" id="experience">
+      <div class="max-w-[1200px] mx-auto px-6">
+        <div class="text-center mb-16 reveal">
+          <p class="section-label" style="text-align:center">04 // Career</p>
+          <h2 class="section-heading" style="font-size:clamp(1.6rem,2.5vw,2.4rem)">Professional Experience</h2>
+        </div>
+        <div class="space-y-8 max-w-3xl mx-auto">
+
+          <div class="flex gap-8 group reveal">
+            <div class="hidden md:block w-28 pt-2 text-right shrink-0">
+              <span class="text-xs font-mono text-[#DC2626] font-bold">CURRENT</span>
+            </div>
+            <div class="relative pt-2 shrink-0">
+              <div class="w-4 h-4 rounded-full bg-[#DC2626] shadow-[0_0_10px_rgba(220,38,38,.5)]"></div>
+              <div class="absolute top-8 left-1/2 -translate-x-1/2 w-px h-full bg-[#27272A]"></div>
+            </div>
+            <div class="flex-1 glass-card p-7 rounded-xl border-l-4 border-l-[#DC2626]">
+              <h3 class="font-headline-md text-headline-md text-[#fbdbd7]">Accenture AASE Training</h3>
+              <p class="font-bold text-[#DC2626] mt-1 text-sm">Associate Application Software Engineer</p>
+              <p class="text-[#a8a8b3] mt-3 text-sm leading-relaxed">Undergoing rigorous professional training focusing
+                on enterprise technologies and full-stack development.</p>
+              <div class="flex flex-wrap gap-2 mt-4">
+                <span class="px-2 py-1 bg-white/5 rounded text-xs font-mono text-[#fbdbd7]">Java Full Stack</span>
+                <span class="px-2 py-1 bg-white/5 rounded text-xs font-mono text-[#fbdbd7]">Gen AI</span>
+                <span class="px-2 py-1 bg-white/5 rounded text-xs font-mono text-[#fbdbd7]">Snowflake</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex gap-8 group reveal">
+            <div class="hidden md:block w-28 pt-2 text-right shrink-0">
+              <span class="text-xs font-mono text-[#a8a8b3]">2024</span>
+            </div>
+            <div class="relative pt-2 shrink-0">
+              <div class="w-4 h-4 rounded-full bg-[#27272A] group-hover:bg-[#7C3AED] transition-colors"></div>
+              <div class="absolute top-8 left-1/2 -translate-x-1/2 w-px h-full bg-[#27272A]"></div>
+            </div>
+            <div class="flex-1 glass-card p-7 rounded-xl">
+              <h3 class="font-headline-md text-headline-md text-[#fbdbd7]">Edunet Foundation</h3>
+              <p class="font-bold text-[#d2bbff] mt-1 text-sm">Front-End Developer Intern</p>
+              <p class="text-[#a8a8b3] mt-3 text-sm leading-relaxed">Engineered responsive user interfaces and optimized
+                front-end performance for educational platforms.</p>
+            </div>
+          </div>
+
+          <div class="flex gap-8 group reveal">
+            <div class="hidden md:block w-28 pt-2 text-right shrink-0">
+              <span class="text-xs font-mono text-[#a8a8b3]">2023</span>
+            </div>
+            <div class="relative pt-2 shrink-0">
+              <div class="w-4 h-4 rounded-full bg-[#27272A] group-hover:bg-[#7C3AED] transition-colors"></div>
+            </div>
+            <div class="flex-1 glass-card p-7 rounded-xl">
+              <h3 class="font-headline-md text-headline-md text-[#fbdbd7]">Vcodez</h3>
+              <p class="font-bold text-[#d2bbff] mt-1 text-sm">Data Science Intern</p>
+              <p class="text-[#a8a8b3] mt-3 text-sm leading-relaxed">Developed predictive models and performed complex
+                data analysis to drive business insights.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Contact ── -->
+    <section class="py-24 px-6" id="contact">
+      <div class="max-w-[1200px] mx-auto">
+        <div class="text-center mb-12 reveal">
+          <p class="section-label" style="text-align:center">05 // Let's Connect</p>
+          <h2 class="section-heading" style="font-size:clamp(1.8rem,3vw,3rem)">Open to Opportunities</h2>
+          <p class="text-[#a8a8b3] mt-4 max-w-xl mx-auto">Currently open to full-time Software Engineering roles. If
+            you're looking for a dedicated Java and AI specialist, reach out directly.</p>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 max-w-4xl mx-auto">
+
+          <!-- Email -->
+          <a href="mailto:syedsanhad786@gmail.com"
+            class="glass-card rounded-xl p-6 flex flex-col items-center gap-3 text-center group reveal"
+            style="text-decoration:none">
+            <div
+              class="w-12 h-12 rounded-full bg-[#DC2626]/10 border border-[#DC2626]/25 flex items-center justify-center group-hover:bg-[#DC2626] transition-all">
+              <span
+                class="material-symbols-outlined text-[#DC2626] group-hover:text-white transition-colors">mail</span>
+            </div>
+            <p class="text-xs font-mono text-[#a8a8b3] uppercase tracking-widest">Email</p>
+            <p class="text-sm font-semibold text-[#fbdbd7] break-all">syedsanhad786@gmail.com</p>
+          </a>
+
+          <!-- LinkedIn -->
+          <a href="https://www.linkedin.com/in/syed-sanhad/" target="_blank" rel="noopener"
+            class="glass-card rounded-xl p-6 flex flex-col items-center gap-3 text-center group reveal"
+            style="text-decoration:none">
+            <div
+              class="w-12 h-12 rounded-full bg-[#0A66C2]/10 border border-[#0A66C2]/25 flex items-center justify-center group-hover:bg-[#0A66C2] transition-all">
+              <svg class="w-5 h-5 fill-[#0A66C2] group-hover:fill-white transition-colors" viewBox="0 0 24 24">
+                <path
+                  d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+              </svg>
+            </div>
+            <p class="text-xs font-mono text-[#a8a8b3] uppercase tracking-widest">LinkedIn</p>
+            <p class="text-sm font-semibold text-[#fbdbd7]">syed-sanhad</p>
+          </a>
+
+          <!-- GitHub -->
+          <a href="https://github.com/SANHAD7" target="_blank" rel="noopener"
+            class="glass-card rounded-xl p-6 flex flex-col items-center gap-3 text-center group reveal"
+            style="text-decoration:none">
+            <div
+              class="w-12 h-12 rounded-full bg-white/5 border border-white/10 flex items-center justify-center group-hover:bg-white/15 transition-all">
+              <svg class="w-5 h-5 fill-[#fbdbd7]" viewBox="0 0 24 24">
+                <path
+                  d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+              </svg>
+            </div>
+            <p class="text-xs font-mono text-[#a8a8b3] uppercase tracking-widest">GitHub</p>
+            <p class="text-sm font-semibold text-[#fbdbd7]">SANHAD7</p>
+          </a>
+
+          <!-- Instagram -->
+          <a href="https://www.instagram.com/sxnhad/" target="_blank" rel="noopener"
+            class="glass-card rounded-xl p-6 flex flex-col items-center gap-3 text-center group reveal"
+            style="text-decoration:none">
+            <div
+              class="w-12 h-12 rounded-full bg-[#E1306C]/10 border border-[#E1306C]/25 flex items-center justify-center group-hover:bg-[#E1306C] transition-all">
+              <svg class="w-5 h-5 fill-[#E1306C] group-hover:fill-white transition-colors" viewBox="0 0 24 24">
+                <path
+                  d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z" />
+              </svg>
+            </div>
+            <p class="text-xs font-mono text-[#a8a8b3] uppercase tracking-widest">Instagram</p>
+            <p class="text-sm font-semibold text-[#fbdbd7]">@sxnhad</p>
+          </a>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Footer ── -->
+    <footer class="bg-[#050505] py-16 border-t border-[#27272A]/30" id="footer">
+      <div class="max-w-[1200px] mx-auto px-6">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-8 mb-10">
+          <div>
+            <p class="font-bold text-xl text-[#fbdbd7]" style="font-family:'Geist',sans-serif;letter-spacing:.05rem">
+              SYED SANHAD</p>
+            <p class="text-xs text-[#52525b] mt-1">Building enterprise software with Java &amp; AI.</p>
+          </div>
+          <!-- Social Icons -->
+          <div class="flex items-center gap-4">
+            <a href="mailto:syedsanhad786@gmail.com" title="Email" target="_blank" rel="noopener"
+              class="w-10 h-10 rounded-full border border-[#27272A] flex items-center justify-center text-[#a8a8b3] hover:border-[#DC2626] hover:text-[#DC2626] transition-all">
+              <span class="material-symbols-outlined" style="font-size:1.1rem">mail</span>
+            </a>
+            <a href="https://www.linkedin.com/in/syed-sanhad/" title="LinkedIn" target="_blank" rel="noopener"
+              class="w-10 h-10 rounded-full border border-[#27272A] flex items-center justify-center hover:border-[#0A66C2] transition-all">
+              <svg class="w-4 h-4 fill-[#a8a8b3] hover:fill-[#0A66C2]" viewBox="0 0 24 24">
+                <path
+                  d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+              </svg>
+            </a>
+            <a href="https://github.com/SANHAD7" title="GitHub" target="_blank" rel="noopener"
+              class="w-10 h-10 rounded-full border border-[#27272A] flex items-center justify-center hover:border-white/40 transition-all">
+              <svg class="w-4 h-4 fill-[#a8a8b3]" viewBox="0 0 24 24">
+                <path
+                  d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" />
+              </svg>
+            </a>
+            <a href="https://www.instagram.com/sxnhad/" title="Instagram" target="_blank" rel="noopener"
+              class="w-10 h-10 rounded-full border border-[#27272A] flex items-center justify-center hover:border-[#E1306C] transition-all">
+              <svg class="w-4 h-4 fill-[#a8a8b3]" viewBox="0 0 24 24">
+                <path
+                  d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z" />
+              </svg>
+            </a>
+            <a href="https://drive.google.com/file/d/1Vv-CiFZC3CMWW54vf8WcMhQe-NOV4IWk/view?usp=drive_link"
+              title="Resume" target="_blank" rel="noopener"
+              class="px-4 h-10 rounded-full border border-[#27272A] flex items-center gap-2 text-xs font-mono text-[#a8a8b3] hover:border-[#DC2626] hover:text-[#DC2626] transition-all">
+              <span class="material-symbols-outlined" style="font-size:.9rem">download</span>Resume
+            </a>
+          </div>
+        </div>
+        <div class="border-t border-[#27272A]/20 pt-6 text-center">
+          <p class="text-xs font-mono text-[#3f3f46]">© 2026 Syed Sanhad · Engineered for Performance</p>
+        </div>
+      </div>
+    </footer>
+
+  </div><!-- /portfolio-sections -->
+
+  <script type="module" src="/main.js"></script>
+</body>
+
+</html>

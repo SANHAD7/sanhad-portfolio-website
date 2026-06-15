@@ -1,0 +1,17 @@
+/*
+ * style.css — kept minimal.
+ * All hero, canvas, cursor, preloader, and section styles
+ * are now inlined in index.html for Vite compatibility.
+ * This file is imported but intentionally minimal to avoid conflicts.
+ */
+
+/* Smooth scrollbar for browsers that need explicit CSS */
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: #27272A #0A0A0A;
+}
+html::-webkit-scrollbar { width: 6px; }
+html::-webkit-scrollbar-track { background: #0A0A0A; }
+html::-webkit-scrollbar-thumb { background: #27272A; border-radius: 10px; }
+html::-webkit-scrollbar-thumb:hover { background: #DC2626; }
